@@ -3,6 +3,7 @@
 #include <esp_system.h>
 #include <SD.h>
 #include <Update.h>
+#include <stdio.h>
 #include "CONFIG.h"
 #include "Explorer.h"
 #include "interface/interface.h"
