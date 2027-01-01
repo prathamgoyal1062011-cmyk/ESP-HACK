@@ -32,6 +32,7 @@ extern void OLED_printMenu(DisplayType &display, byte menuIndex);
 extern void resetActivityTimer();
 extern bool saveBootLogoPath(const String& path);
 extern char bootLogoPath[];
+extern bool bruceZeroBrandingEnabled;
 
 enum SettingsDetail : byte { SETTINGS_NONE, SETTINGS_INTERFACE, SETTINGS_COLOR, SETTINGS_STANDBY, SETTINGS_UPDATE, SETTINGS_ABOUT, SETTINGS_BOOT };
 enum InterfaceDetail : byte { INTERFACE_ROOT, INTERFACE_MENU, INTERFACE_BOOT };
