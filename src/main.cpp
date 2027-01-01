@@ -65,7 +65,7 @@ byte settingsMenuIndex = 0;
 byte colorSelectionIndex = 1;
 byte menu = 1;
 byte submenu = 1;
-
+bool bruceZeroBrandingEnabled = true;
 extern const unsigned long standbyTimeoutOptionsMs[] = {0UL, 15000UL, 30000UL, 60000UL, 180000UL, 300000UL, 600000UL, 1800000UL};
 const char* standbyTimeoutLabels[] = {"Disable", "15s", "30s", "1m", "3m", "5m", "10m", "30m"};
 const char* standbyTimeoutConfigValues[] = {"0", "15s", "30s", "1m", "3m", "5m", "10m", "30m"};
