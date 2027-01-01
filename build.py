@@ -53,11 +53,17 @@ def merge_binaries(source, target, env):
     bootloader_bin = build_dir / "bootloader.bin"
     partitions_bin = build_dir / "partitions.bin"
 
-    esptool_exe = project_dir / "esptool.exe"
-    if not esptool_exe.exists():
-        print("ERROR: esptool.exe not found in project root")
-        print(f"Place esptool.exe here: {project_dir}")
+    esptool_dir = build_env.PioPlatform().get_package_dir("tool-esptoolpy")
+    if not esptool_dir:
+        print("ERROR: tool-esptoolpy package not found in PlatformIO")
         sys.exit(1)
+
+    esptool_py = Path(esptool_dir) / "esptool.py"
+    if not esptool_py.exists():
+        print(f"ERROR: esptool.py not found at {esptool_py}")
+        sys.exit(1)
+
+    python_exe = build_env.subst("$PYTHONEXE")
 
     missing_files = []
     if not firmware_bin.exists():
@@ -75,7 +81,8 @@ def merge_binaries(source, target, env):
         sys.exit(1)
 
     cmd = [
-        str(esptool_exe),
+        python_exe,
+        str(esptool_py),
         "--chip",
         "esp32",
         "merge_bin",
@@ -94,7 +101,7 @@ def merge_binaries(source, target, env):
     print(f" - Partitions:  {partitions_bin} @ 0x8000")
     print(f" - Firmware:    {firmware_bin} @ 0x10000")
     print(f" - Output:      {merged_bin}")
-    print(f"Using: {esptool_exe}")
+    print(f"Using: {esptool_py}")
 
     try:
         result = subprocess.run(
@@ -103,14 +110,13 @@ def merge_binaries(source, target, env):
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
-            shell=True,
         )
 
         if merged_bin.exists():
             size = os.path.getsize(merged_bin) / 1024
             print(f"\nSuccessfully created merged file: {merged_bin}")
             print(f"File size: {size:.2f} KB")
-            print(f'To flash, use: esptool.exe write_flash 0x0 "{merged_bin}"')
+            print(f'To flash, use: esptool.py write_flash 0x0 "{merged_bin}"')
         else:
             print("ERROR: Merged file was not created")
             if result.stderr:
@@ -119,7 +125,7 @@ def merge_binaries(source, target, env):
             sys.exit(1)
 
     except subprocess.CalledProcessError as e:
-        print(f"ERROR: esptool.exe failed with code {e.returncode}:")
+        print(f"ERROR: esptool.py failed with code {e.returncode}:")
         print(e.stderr)
         sys.exit(1)
     except Exception as e:
