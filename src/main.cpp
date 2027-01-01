@@ -305,7 +305,10 @@ bool ensureSDReadyInteractive(bool allowSkip) {
   }
 }
 
-void applyFactoryDefaults() {
+void applyFactoryDefaults() {void applyFactoryDefaults() {
+  bruceZeroBrandingEnabled = true;
+
+  // Keep all existing code below unchanged
   menu = 1;
   submenu = 1;
   colorSelectionIndex = 1;
