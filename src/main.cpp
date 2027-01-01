@@ -332,10 +332,13 @@ struct AppearanceStorage {
 struct BootLogoStorage {
   uint32_t signature;
   char path[ESPHACK_BOOT_LOGO_PATH_SIZE];
-};struct BrandingStorage {
+};
+
+struct BrandingStorage {
   uint32_t signature;
   byte enabled;
 };
+
 static const uint32_t BRANDING_STORAGE_SIGNATURE = 0x425A4552UL;
 static const int BRANDING_STORAGE_ADDRESS = 40;
 static const uint32_t APPEARANCE_STORAGE_SIGNATURE = 0x45535041UL;
