@@ -452,6 +452,7 @@ void resetToFactoryDefaults() {
 
 void saveConfig() {
   saveAppearanceConfig();
+  saveBrandingConfig();
 }
 
 static void saveSDConfig() {
