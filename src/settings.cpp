@@ -76,7 +76,19 @@ static const SubmenuItems menuStyleSubmenuItems = {
 };
 
 static void renderInterfaceMenu(int previousIndex = -1) {
-  displaySubmenu(display, interfaceSubmenuItems, interfaceMenuIndex, previousIndex);
+  snprintf(
+    brandingMenuLabel,
+    sizeof(brandingMenuLabel),
+    "Branding: %s",
+    bruceZeroBrandingEnabled ? "ON" : "OFF"
+  );
+
+  displaySubmenu(
+    display,
+    interfaceSubmenuItems,
+    interfaceMenuIndex,
+    previousIndex
+  );
 }
 
 static void exitInterfaceDetail(bool keepSelectedItem = false) {
