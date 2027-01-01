@@ -208,7 +208,35 @@ extern const unsigned char PROGMEM image_DOT_bits[];
 extern const unsigned char PROGMEM image_ButtonRight_bits[];
 extern const unsigned char PROGMEM image_ButtonLeft_bits[];
 bool ensureSDReadyInteractive(bool allowSkip = true);
+// BRUCE ZERO custom startup identity
+inline void OLED_printBruceZeroLogo(DisplayType &display, bool show = true)
+{
+  display.clearDisplay();
+  display.setTextColor(SH110X_WHITE);
+  display.setTextWrap(false);
 
+  // Outer frame
+  display.drawRoundRect(3, 3, 122, 58, 5, SH110X_WHITE);
+
+  // Brand title
+  display.setTextSize(2);
+  display.setCursor(10, 15);
+  display.print("BRUCE");
+
+  display.setCursor(10, 34);
+  display.print("ZERO");
+
+  // Signal motif
+  display.drawLine(91, 17, 115, 17, SH110X_WHITE);
+  display.drawLine(91, 23, 109, 23, SH110X_WHITE);
+  display.drawLine(91, 29, 115, 29, SH110X_WHITE);
+  display.drawCircle(103, 46, 7, SH110X_WHITE);
+  display.fillCircle(103, 46, 2, SH110X_WHITE);
+
+  if (show) {
+    display.display();
+  }
+}
 
 inline void OLED_printLogo(DisplayType &display, bool show = true) {
   display.clearDisplay();
