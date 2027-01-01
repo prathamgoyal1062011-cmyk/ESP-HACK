@@ -48,8 +48,25 @@ static bool colorNeedRedraw = true;
 static bool standbyNeedRedraw = true;
 static bool aboutNeedRedraw = true;
 
-static const char* interfaceItems[] = {"Menu", "Submenu", "Color", "Standby", "Boot Logo"};
-static const char* interfaceListItems[] = {"Menu", "Submenu", "Color", "Standby", "Boot Logo"};
+static char brandingMenuLabel[20] = "Branding: ON";
+
+static const char* interfaceItems[] = {
+  "Menu",
+  "Submenu",
+  "Color",
+  "Standby",
+  brandingMenuLabel,
+  "Boot Logo"
+};
+
+static const char* interfaceListItems[] = {
+  "Menu",
+  "Submenu",
+  "Color",
+  "Standby",
+  brandingMenuLabel,
+  "Boot Logo"
+};
 static const byte INTERFACE_ITEM_COUNT = sizeof(interfaceItems) / sizeof(interfaceItems[0]);
 static const SubmenuItems interfaceSubmenuItems = {interfaceItems, interfaceListItems, INTERFACE_ITEM_COUNT};
 static const byte MENU_STYLE_ITEM_COUNT = 5;
