@@ -305,7 +305,7 @@ bool ensureSDReadyInteractive(bool allowSkip) {
   }
 }
 
-void applyFactoryDefaults() {void applyFactoryDefaults() {
+void applyFactoryDefaults() {
   bruceZeroBrandingEnabled = true;
 
   // Keep all existing code below unchanged
