@@ -707,8 +707,14 @@ void setup() {
   
   display.invertDisplay(false);
 
+ if (bruceZeroBrandingEnabled) {
+  OLED_printBruceZeroLogo(display, false);
+} else {
   bool hasBootLogo = OLED_printBootLogo(display, false);
-  if (!hasBootLogo) OLED_printLogo(display, false);
+  if (!hasBootLogo) {
+    OLED_printLogo(display, false);
+  }
+}
 
   colorSchemeLocked = false;
   applyColorScheme();
