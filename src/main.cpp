@@ -330,7 +330,8 @@ struct BootLogoStorage {
   uint32_t signature;
   char path[ESPHACK_BOOT_LOGO_PATH_SIZE];
 };
-
+static const uint32_t BRANDING_STORAGE_SIGNATURE = 0x425A4552UL;
+static const int BRANDING_STORAGE_ADDRESS = 40;
 static const uint32_t APPEARANCE_STORAGE_SIGNATURE = 0x45535041UL;
 static const uint32_t BOOT_LOGO_STORAGE_SIGNATURE = 0x424C4F47UL;
 static bool appearanceStorageReady = false;
