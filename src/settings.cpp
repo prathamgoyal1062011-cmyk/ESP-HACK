@@ -523,9 +523,13 @@ static void handleInterfaceMenu(bool upPress, bool downPress, bool okClick, bool
       standbySelectionIndex = standbyTimeoutIndex;
       standbyNeedRedraw = true;
       renderStandbySetting(standbySelectionIndex);
-    } else if (interfaceMenuIndex == 4) {
-      Boot();
-    }
+   } else if (interfaceMenuIndex == 4) {
+  bruceZeroBrandingEnabled = !bruceZeroBrandingEnabled;
+  saveConfig();
+  renderInterfaceMenu();
+} else if (interfaceMenuIndex == 5) {
+  Boot();
+}
   }
   if (backClick) {
     interfaceMenuOpen = false;
