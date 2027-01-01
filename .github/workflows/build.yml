@@ -27,4 +27,11 @@ jobs:
 
       - name: Build SSD1306 environment
         run: pio run -e SSD1306
+      - name: Upload Firmware Binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: esp-hack-firmware
+          path: esp-hack_*.bin
+          if-no-files-found: error
+
 
