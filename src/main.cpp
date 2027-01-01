@@ -698,6 +698,7 @@ void setup() {
   if (!tryInitSDCard()) {
     ensureSDReadyInteractive(true);
   }
+  loadBrandingConfig();
   buttonUp.resetStates();
   buttonDown.resetStates();
   buttonOK.resetStates();
