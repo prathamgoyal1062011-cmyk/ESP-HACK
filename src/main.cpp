@@ -345,6 +345,32 @@ static bool ensureAppearanceStorageReady() {
   }
   return appearanceStorageReady;
 }
+static void saveBrandingConfig() {
+  if (!ensureAppearanceStorageReady()) return;
+
+  BrandingStorage stored = {
+    BRANDING_STORAGE_SIGNATURE,
+    bruceZeroBrandingEnabled ? 1 : 0
+  };
+
+  EEPROM.put(BRANDING_STORAGE_ADDRESS, stored);
+  EEPROM.commit();
+}
+
+static void loadBrandingConfig() {
+  if (!ensureAppearanceStorageReady()) return;
+
+  BrandingStorage stored = {};
+  EEPROM.get(BRANDING_STORAGE_ADDRESS, stored);
+
+  if (stored.signature == BRANDING_STORAGE_SIGNATURE &&
+      stored.enabled <= 1) {
+    bruceZeroBrandingEnabled = stored.enabled == 1;
+  } else {
+    bruceZeroBrandingEnabled = true;
+    saveBrandingConfig();
+  }
+}
 
 static void saveAppearanceConfig() {
   if (!ensureAppearanceStorageReady()) return;
